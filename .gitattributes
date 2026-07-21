@@ -1,0 +1,19 @@
+* text=auto eol=lf
+
+# The launcher must keep LF and its executable mode in the Git index.
+.prompt-audit/prompt-audit text eol=lf
+
+# Native Windows launcher is friendlier with CRLF after checkout.
+*.cmd text eol=crlf
+
+# Keep configuration and docs deterministic across platforms.
+*.json text eol=lf
+*.md text eol=lf
+
+# Never allow Git line-ending conversion to corrupt the included executables.
+.prompt-audit/bin/** -text
+.prompt-audit/bin/SHA256SUMS text eol=lf
+
+# Per-user prompt registry: union-merge so two workers' appends never conflict;
+# the agent deduplicates by event_id when it republishes.
+.prompt-audit/registry/*.jsonl merge=union text eol=lf

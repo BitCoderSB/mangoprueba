@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "hooks": {
+    "userPromptSubmitted": [
+      {
+        "type": "command",
+        "bash": "git -c alias.prompt-audit=!./.prompt-audit/prompt-audit prompt-audit capture --tool copilot-cli",
+        "powershell": "git -c alias.prompt-audit=!./.prompt-audit/prompt-audit prompt-audit capture --tool copilot-cli",
+        "cwd": ".",
+        "timeoutSec": 3
+      }
+    ]
+  }
+}

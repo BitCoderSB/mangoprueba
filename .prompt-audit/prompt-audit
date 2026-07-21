@@ -1,0 +1,29 @@
+#!/usr/bin/env sh
+# Repository-local entry point. Hook integrations invoke this checked-in launcher
+# through an ephemeral Git command; no setup or persistent Git alias is needed.
+set -u
+repo_root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+case "$(uname -s)" in
+  Darwin*) target_os=macos ;;
+  Linux*) target_os=linux ;;
+  MINGW*|MSYS*|CYGWIN*) target_os=windows ;;
+  *) printf 'Unsupported operating system\n' >&2; exit 1 ;;
+esac
+case "$(uname -m)" in
+  x86_64|amd64) target_arch=amd64 ;;
+  arm64|aarch64) target_arch=arm64 ;;
+  *) printf 'Unsupported architecture\n' >&2; exit 1 ;;
+esac
+extension=
+[ "$target_os" = windows ] && extension=.exe
+binary="$repo_root/.prompt-audit/bin/$target_os/$target_arch/prompt-audit$extension"
+"$binary" "$@"
+status=$?
+# capture and reconcile must never surface a nonzero status to the AI tool or to
+# the Git commit that invoked them.
+if [ "$status" -ne 0 ]; then
+  case "${1:-}" in
+    capture|reconcile) status=0 ;;
+  esac
+fi
+exit $status

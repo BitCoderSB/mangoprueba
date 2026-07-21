@@ -1,0 +1,27 @@
+# Local configuration and secrets
+.env
+.prompt-audit/config.json
+.claude/settings.local.json
+
+# Per-user prompt backup and generated report: local artifacts, never committed.
+# The git-ignored backup keeps the authoritative copy that survives Git operations.
+*.jsonl
+*.lock
+/.prompt-audit/local-store/
+/.prompt-audit/report.html
+
+# The committed prompt registry is the exception to the *.jsonl rule above:
+# these per-user files travel in commits so the company can review them.
+!/.prompt-audit/registry/
+!/.prompt-audit/registry/*.jsonl
+
+# Local-only scratch: portable toolchains, the source backup and reference project.
+/.tmp-*/
+/MonitoreoIA/
+/prompt-audit-template/
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
